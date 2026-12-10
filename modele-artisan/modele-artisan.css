@@ -1,0 +1,1240 @@
+/* ==========================================================
+   Atelier Valmont — Feuille de style dédiée (Démo Artisan)
+   Chêne miel, sapin, ébène & papier d'ouvrage ancien
+   ========================================================== */
+
+:root {
+  --papier: #e8decb;
+  --pierre: #dfd2ba;
+  --blanc-casse: #efe7d8;
+  --page-livre: #f3ecde;
+  --encre: #1e1915;
+  --encre-douce: #3d342c;
+  --texte-mute: #6b5f53;
+  --bois: #a8692c;
+  --bois-clair: #dfb374;
+  --bois-fonce: #7b491a;
+  --sapin: #1f3a2e;
+  --ebene: #1b1612;
+  --bordure-bois: rgba(123, 73, 26, 0.28);
+  --bordure-forte: rgba(123, 73, 26, 0.45);
+  --titre-livre: "Cormorant Garamond", Georgia, serif;
+  --texte-livre: "Lora", Georgia, serif;
+  --sans: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  background-color: var(--papier);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(168, 105, 44, 0.09), transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(31, 58, 46, 0.07), transparent 48%),
+    linear-gradient(180deg, #ece3d2 0%, #e4d8c2 55%, #dccdb3 100%);
+  color: var(--encre);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bois-clair);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.35rem;
+}
+
+/* ---------- En-tête & bannière ---------- */
+.banniere-artisan {
+  background-color: var(--ebene);
+}
+
+.bandeau-superieur {
+  background-color: var(--sapin);
+  color: #f6f2ea;
+  font-size: 0.85rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bandeau-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lien-retour-demo {
+  color: #e9dcc7;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.lien-retour-demo:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.banniere-principale {
+  padding: 1.6rem 0;
+  border-bottom: 2px solid rgba(223, 179, 116, 0.45);
+  background-color: #2b2118;
+  background-image:
+    linear-gradient(180deg, rgba(20, 15, 11, 0.35) 0%, rgba(20, 15, 11, 0.55) 100%),
+    url("image/banniere-logo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.identite-artisan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bloc-marque {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  text-decoration: none;
+}
+
+.logo-banniere {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  max-height: 175px;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Navigation ---------- */
+.nav-artisan {
+  background: linear-gradient(180deg, #241c16 0%, #19130f 100%);
+  border-bottom: 2px solid var(--bois);
+  box-shadow: 0 6px 18px rgba(20, 15, 11, 0.16);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.nav-artisan-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 2.25rem;
+  padding: 0.75rem 1.35rem;
+}
+
+.nav-artisan a {
+  color: #efe5d5;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
+  padding: 0.4rem 0.15rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-artisan a:hover {
+  color: var(--bois-clair);
+  border-bottom-color: var(--bois-clair);
+}
+
+.nav-artisan a.nav-cta {
+  background: linear-gradient(135deg, #b87533 0%, #8c531d 100%);
+  color: #fffdf9;
+  padding: 0.55rem 1.25rem;
+  border-radius: 4px;
+  border: 1px solid rgba(223, 179, 116, 0.45);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.nav-artisan a.nav-cta:hover {
+  background: linear-gradient(135deg, #c9833d 0%, #9d5e22 100%);
+  color: #ffffff;
+  border-bottom-color: rgba(223, 179, 116, 0.7);
+}
+
+/* ---------- Corps sous bannière avec colonne gauche pleine hauteur ---------- */
+.corps-avec-menu {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+
+.menu-gauche-sombre {
+  background-color: #18120e;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(28, 20, 14, 0.58) 0%,
+      rgba(17, 12, 9, 0.74) 100%
+    ),
+    url("image/fond-menu-gauche.jpg");
+  background-size: 100% 100%, 100% 100%;
+  background-position: center top, center top;
+  background-repeat: no-repeat, no-repeat;
+  background-attachment: scroll, scroll;
+  color: #efe5d5;
+  padding: 1.5rem 1.25rem;
+  border-bottom: 2px solid var(--bois);
+  box-shadow: 0 8px 20px rgba(20, 15, 11, 0.18);
+  height: 100%;
+}
+
+.menu-gauche-inner {
+  position: static;
+}
+
+.menu-gauche-entete {
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(223, 179, 116, 0.22);
+}
+
+.menu-gauche-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--bois-clair);
+  margin-bottom: 0.25rem;
+}
+
+.menu-gauche-titre {
+  margin: 0;
+  font-family: var(--titre-livre);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #fbf6ec;
+  line-height: 1.15;
+}
+
+.menu-gauche-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.menu-gauche-btn {
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  background-color: rgba(20, 15, 11, 0.45);
+  border: 1px solid rgba(223, 179, 116, 0.2);
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  padding: 0.75rem 0.9rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-gauche-btn:hover {
+  background-color: rgba(168, 105, 44, 0.22);
+  border-color: rgba(223, 179, 116, 0.45);
+}
+
+.menu-gauche-btn.is-actif {
+  background: linear-gradient(90deg, rgba(168, 105, 44, 0.34) 0%, rgba(31, 58, 46, 0.28) 100%);
+  border-color: rgba(223, 179, 116, 0.65);
+  border-left-color: var(--bois-clair);
+}
+
+.menu-gauche-label {
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #fbf6ec;
+}
+
+.menu-gauche-btn.is-actif .menu-gauche-label {
+  color: var(--bois-clair);
+}
+
+.menu-gauche-desc {
+  font-size: 0.8rem;
+  color: #d6c8b6;
+}
+
+/* ---------- Coordonnées & horaires dans le menu gauche ---------- */
+.bloc-infos-atelier {
+  margin-top: 1.4rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(223, 179, 116, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.bloc-infos-titre {
+  margin: 0;
+  font-family: var(--titre-livre);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--bois-clair);
+}
+
+.info-ligne {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.info-intitule {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--bois-clair);
+}
+
+.info-valeur {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #efe5d5;
+  overflow-wrap: anywhere;
+}
+
+.info-valeur a {
+  color: #efe5d5;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(223, 179, 116, 0.45);
+}
+
+.info-valeur a:hover {
+  color: var(--bois-clair);
+  border-bottom-style: solid;
+}
+
+.contenu-principal-droite {
+  min-width: 0;
+}
+
+/* ---------- Hero / Présentation & Récit d'atelier ---------- */
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(168, 105, 44, 0.14), transparent 50%),
+    linear-gradient(180deg, rgba(223, 210, 186, 0.85) 0%, rgba(232, 222, 203, 0.95) 100%);
+  padding: 3rem 0 3.5rem;
+  border-bottom: 1px solid var(--bordure-bois);
+}
+
+.hero-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+  margin-bottom: 2.75rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--bois-clair);
+  background: linear-gradient(180deg, #2b2118 0%, #1b1612 100%);
+  border: 1px solid rgba(223, 179, 116, 0.55);
+  padding: 0.35rem 0.85rem;
+  border-radius: 4px;
+  margin-bottom: 0.9rem;
+  box-shadow: 0 4px 12px rgba(20, 15, 11, 0.18);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--titre-livre);
+  margin-top: 0;
+  line-height: 1.18;
+}
+
+h1 {
+  font-size: clamp(2.05rem, 4.2vw, 3.05rem);
+  color: var(--encre);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  color: var(--encre);
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.35rem;
+  color: var(--bois-fonce);
+  margin-bottom: 0.55rem;
+  font-weight: 700;
+}
+
+.hero-chapo {
+  font-family: var(--texte-livre);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--encre-douce);
+  margin: 0 0 1.5rem;
+  max-width: 56ch;
+}
+
+.hero-valeurs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.valeur-item {
+  background-color: var(--blanc-casse);
+  border: 1px solid var(--bordure-bois);
+  border-left: 3px solid var(--sapin);
+  border-radius: 4px;
+  padding: 0.8rem 1rem;
+}
+
+.valeur-item strong {
+  display: block;
+  font-family: var(--titre-livre);
+  color: var(--bois-fonce);
+  font-size: 1.15rem;
+  margin-bottom: 0.1rem;
+}
+
+.valeur-item span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--encre-douce);
+}
+
+.hero-visuel {
+  margin: 0;
+  background: linear-gradient(180deg, #2b2118 0%, #1b1612 100%);
+  border: 2px solid rgba(223, 179, 116, 0.55);
+  border-radius: 6px;
+  padding: 1rem;
+  box-shadow: 0 10px 24px rgba(20, 15, 11, 0.22);
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 40%;
+  border: 1px solid rgba(223, 179, 116, 0.35);
+  border-radius: 4px;
+  background-color: #2b2118;
+}
+
+.hero-legende {
+  margin-top: 0.75rem;
+  font-family: var(--texte-livre);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #e8dcc8;
+  text-align: center;
+}
+
+/* ---------- Page d'ouvrage relié (Cadre façon relieur) ---------- */
+.chronique-ouvrage {
+  position: relative;
+  background-color: var(--page-livre);
+  background-image:
+    linear-gradient(90deg, rgba(123, 73, 26, 0.07) 0%, transparent 3.5%, transparent 96.5%, rgba(123, 73, 26, 0.06) 100%),
+    radial-gradient(circle at top center, rgba(168, 105, 44, 0.06), transparent 65%);
+  border: 2px solid rgba(123, 73, 26, 0.38);
+  border-radius: 6px;
+  padding: clamp(2rem, 4.2vw, 3.5rem) clamp(1.4rem, 5vw, 4.25rem);
+  box-shadow:
+    0 14px 32px rgba(30, 25, 21, 0.09),
+    inset 0 0 0 6px var(--page-livre),
+    inset 0 0 0 7px rgba(31, 58, 46, 0.24);
+}
+
+.chronique-ouvrage::before,
+.chronique-ouvrage::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  border-color: var(--bois);
+  border-style: solid;
+}
+
+.chronique-ouvrage::before {
+  top: 10px;
+  left: 10px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 3px;
+}
+
+.chronique-ouvrage::after {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 3px;
+}
+
+.ouvrage-chapitre {
+  max-width: 68ch;
+  margin: 0 auto 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(123, 73, 26, 0.22);
+}
+
+.ouvrage-chapitre:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.ouvrage-chapitre h2 {
+  font-family: var(--titre-livre);
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  color: var(--bois-fonce);
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(123, 73, 26, 0.22);
+}
+
+.ouvrage-chapitre h3 {
+  font-family: var(--titre-livre);
+  font-size: 1.4rem;
+  color: var(--sapin);
+  margin: 1.65rem 0 0.55rem;
+}
+
+.ouvrage-chapitre p {
+  font-family: var(--texte-livre);
+  font-size: 1.05rem;
+  line-height: 1.82;
+  color: #2b241e;
+  margin: 0 0 1.15rem;
+  max-width: 68ch;
+  text-align: left;
+}
+
+.lettrine::first-letter {
+  float: left;
+  font-family: var(--titre-livre);
+  font-size: 3.6rem;
+  line-height: 0.85;
+  font-weight: 700;
+  color: var(--bois-fonce);
+  padding: 0.12rem 0.65rem 0.05rem 0;
+}
+
+.liste-engagements {
+  margin: 1.25rem 0 0.5rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.liste-engagements li {
+  font-family: var(--texte-livre);
+  font-size: 1.03rem;
+  line-height: 1.75;
+  color: #2b241e;
+}
+
+.liste-engagements strong {
+  font-family: var(--titre-livre);
+  font-size: 1.15rem;
+  color: var(--bois-fonce);
+}
+
+.ouvrage-colophon {
+  margin-top: 2.25rem;
+  padding: 1.35rem 1.5rem;
+  background-color: rgba(232, 222, 203, 0.65);
+  border-top: 2px solid var(--bois);
+  border-bottom: 2px solid var(--bois);
+  text-align: center;
+}
+
+.ouvrage-colophon .colophon-titre {
+  font-family: var(--titre-livre);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--encre);
+  margin: 0 auto 0.35rem;
+  text-align: center;
+}
+
+.ouvrage-colophon .colophon-devise {
+  font-family: var(--texte-livre);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--encre-douce);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ouvrage-action {
+  margin-top: 1.75rem;
+  text-align: center;
+}
+
+.btn-ouvrage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  min-height: 44px;
+  padding: 0.72rem 1.55rem;
+  background-color: var(--ebene);
+  color: var(--bois-clair);
+  border: 1px solid rgba(223, 179, 116, 0.55);
+  border-radius: 4px;
+  font-family: var(--titre-livre);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-ouvrage:hover {
+  background-color: #2c231c;
+  color: #ffffff;
+}
+
+/* ---------- Sections ---------- */
+section {
+  padding: 3.2rem 0;
+  border-bottom: 1px solid var(--bordure-bois);
+}
+
+section > .wrap > p {
+  color: var(--encre-douce);
+  max-width: 65ch;
+}
+
+.savoir-faire {
+  background-color: rgba(232, 222, 203, 0.55);
+}
+
+.savoir-faire-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.85rem;
+}
+
+.carte-metier {
+  min-width: 0;
+  max-width: 100%;
+  background: linear-gradient(180deg, #2b2118 0%, #1b1612 100%);
+  border: 2px solid rgba(223, 179, 116, 0.55);
+  border-radius: 6px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  box-shadow: 0 10px 24px rgba(20, 15, 11, 0.22);
+  color: #efe5d5;
+}
+
+.carte-metier-visuel {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.carte-metier-photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid rgba(223, 179, 116, 0.35);
+  border-radius: 4px;
+  background-color: #241b14;
+}
+
+.carte-metier-corps {
+  padding: 0 0.2rem 0.25rem;
+}
+
+.carte-metier h3 {
+  color: var(--bois-clair);
+  margin-bottom: 0.45rem;
+}
+
+.carte-metier p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #e8dcc8;
+}
+
+/* ---------- Zone interactive inférieure ---------- */
+.espace-bas {
+  border-bottom: none;
+  background:
+    linear-gradient(180deg, rgba(223, 210, 186, 0.85) 0%, rgba(213, 198, 171, 0.9) 100%);
+}
+
+.panneau-vue {
+  display: none;
+}
+
+.panneau-vue.is-visible {
+  display: block;
+}
+
+.panneau-vue > p {
+  color: var(--encre-douce);
+  max-width: 65ch;
+}
+
+.encadre-intro-realisations {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  max-width: 68ch;
+  background: linear-gradient(180deg, #2b2118 0%, #1b1612 100%);
+  border: 1px solid rgba(223, 179, 116, 0.55);
+  border-left: 4px solid var(--bois-clair);
+  border-radius: 5px;
+  padding: 0.9rem 1.25rem;
+  box-shadow: 0 8px 20px rgba(20, 15, 11, 0.16);
+}
+
+.encadre-intro-realisations p {
+  margin: 0;
+  font-family: var(--texte-livre);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #efe5d5;
+}
+
+/* ---------- Galerie des réalisations ---------- */
+.realisations-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.chantier {
+  min-width: 0;
+  max-width: 100%;
+  background: linear-gradient(180deg, #2b2118 0%, #1b1612 100%);
+  border: 2px solid rgba(223, 179, 116, 0.55);
+  border-radius: 6px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  box-shadow: 0 10px 24px rgba(20, 15, 11, 0.22);
+  color: #efe5d5;
+}
+
+.chantier-visuel {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chantier-photo,
+.chantier .photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid rgba(223, 179, 116, 0.35);
+  border-radius: 4px;
+  background-color: #241b14;
+}
+
+.chantier-corps {
+  padding: 0 0.2rem 0.25rem;
+}
+
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bois-clair);
+  margin-bottom: 0.35rem;
+}
+
+.chantier h3 {
+  color: var(--bois-clair);
+  margin-bottom: 0.45rem;
+}
+
+.chantier p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #e8dcc8;
+}
+
+/* ---------- Configurateur de projet en 4 étapes (estimation.html) ---------- */
+.configurateur-wrap {
+  max-width: 920px;
+}
+
+.progression-etapes {
+  background-color: var(--blanc-casse);
+  border: 1px solid var(--bordure-bois);
+  border-radius: 6px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 18px rgba(30, 25, 21, 0.06);
+}
+
+.progression-haut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--encre);
+}
+
+.progression-piste {
+  width: 100%;
+  height: 8px;
+  background-color: var(--pierre);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--bordure-bois);
+  margin-bottom: 0.9rem;
+}
+
+.progression-barre {
+  height: 100%;
+  width: 25%;
+  background: linear-gradient(90deg, var(--sapin) 0%, var(--bois) 100%);
+  transition: width 0.25s ease;
+}
+
+.etapes-onglets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (min-width: 720px) {
+  .etapes-onglets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.etape-pill {
+  background-color: var(--papier);
+  border: 1px solid var(--bordure-bois);
+  border-radius: 5px;
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.etape-pill:hover {
+  border-color: var(--bois);
+  color: var(--encre);
+}
+
+.etape-pill.is-active {
+  background: linear-gradient(180deg, #2b2118 0%, #1b1612 100%);
+  border-color: rgba(223, 179, 116, 0.65);
+  color: var(--bois-clair);
+}
+
+.etape-panneau {
+  display: none;
+  background-color: var(--page-livre);
+  border: 2px solid rgba(123, 73, 26, 0.35);
+  border-radius: 6px;
+  padding: 1.5rem clamp(1rem, 3vw, 2rem);
+  box-shadow: 0 10px 24px rgba(30, 25, 21, 0.08);
+}
+
+.etape-panneau.is-visible {
+  display: block;
+}
+
+.cartes-choix-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+}
+
+@media (min-width: 640px) {
+  .cartes-choix-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .cartes-choix-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.carte-option {
+  width: 100%;
+  text-align: left;
+  background: linear-gradient(180deg, #2b2118 0%, #1b1612 100%);
+  border: 2px solid rgba(223, 179, 116, 0.35);
+  border-radius: 6px;
+  padding: 0.95rem 1rem;
+  color: #efe5d5;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.carte-option:hover {
+  border-color: rgba(223, 179, 116, 0.75);
+  transform: translateY(-1px);
+}
+
+.carte-option.is-selected {
+  border-color: var(--bois-clair);
+  box-shadow: 0 0 0 2px rgba(223, 179, 116, 0.35), 0 10px 22px rgba(20, 15, 11, 0.25);
+  background: linear-gradient(180deg, #36271b 0%, #1f1914 100%);
+}
+
+.carte-option-titre {
+  font-family: var(--titre-livre);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--bois-clair);
+}
+
+.carte-option-desc {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #e4d7c3;
+}
+
+.champ-groupe {
+  margin-top: 1.35rem;
+}
+
+.champ-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--encre);
+  margin-bottom: 0.45rem;
+}
+
+.grille-dimensions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.85rem;
+}
+
+.champ-input,
+.champ-select,
+.champ-textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border-radius: 4px;
+  border: 1px solid var(--bordure-bois);
+  background-color: var(--blanc-casse);
+  color: var(--encre);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+
+.champ-textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.grille-champs-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 680px) {
+  .grille-champs-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.chips-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip-btn {
+  background-color: var(--blanc-casse);
+  border: 1px solid var(--bordure-bois);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--encre);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.chip-btn:hover {
+  border-color: var(--bois);
+}
+
+.chip-btn.is-selected {
+  background-color: var(--sapin);
+  border-color: var(--sapin);
+  color: #f6f2ea;
+}
+
+.estimation-encart {
+  margin-top: 1.5rem;
+  background: linear-gradient(180deg, #2b2118 0%, #1b1612 100%);
+  border: 2px solid rgba(223, 179, 116, 0.6);
+  border-radius: 6px;
+  padding: 1.15rem 1.35rem;
+  color: #f5ebd9;
+}
+
+.estimation-encart-titre {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--bois-clair);
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+
+.estimation-montant {
+  font-family: var(--titre-livre);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #fff8eb;
+  margin: 0 0 0.35rem;
+}
+
+.estimation-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #d9c8ae;
+  line-height: 1.5;
+}
+
+.recapitulatif-boite {
+  margin-top: 1.5rem;
+  background-color: var(--blanc-casse);
+  border: 1px solid var(--bordure-forte);
+  border-left: 4px solid var(--sapin);
+  border-radius: 5px;
+  padding: 1.25rem 1.4rem;
+}
+
+.recapitulatif-pre {
+  margin: 0.75rem 0 1rem;
+  padding: 1rem;
+  background-color: var(--papier);
+  border: 1px solid var(--bordure-bois);
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--encre);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.etape-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--bordure-bois);
+}
+
+.btn-secondaire {
+  background-color: var(--blanc-casse);
+  color: var(--encre);
+  border: 1px solid var(--bordure-bois);
+  border-radius: 4px;
+  padding: 0.65rem 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.btn-secondaire:hover {
+  border-color: var(--bois);
+  color: var(--bois-fonce);
+}
+
+.feedback-copie {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--sapin);
+  margin-left: 0.5rem;
+}
+
+/* ---------- Pied de page ---------- */
+.site-footer {
+  background-color: var(--sapin);
+  color: #f6f2ea;
+  padding: 1.75rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0 auto;
+  max-width: none;
+  color: #f6f2ea;
+}
+
+/* ---------- Tablette & Desktop ---------- */
+@media (max-width: 720px) {
+  .nav-artisan-inner {
+    justify-content: flex-start;
+    gap: 0.5rem 1.1rem;
+  }
+
+  .logo-banniere {
+    max-height: 115px;
+  }
+}
+
+@media (min-width: 720px) {
+  .hero-valeurs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .savoir-faire-grid,
+  .realisations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .corps-avec-menu {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: stretch;
+    background: linear-gradient(
+      90deg,
+      #15100d 0px,
+      #211914 280px,
+      transparent 280px
+    );
+  }
+
+  .menu-gauche-sombre {
+    background-color: #18120e;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(28, 20, 14, 0.58) 0%,
+        rgba(17, 12, 9, 0.74) 100%
+      ),
+      url("image/fond-menu-gauche.jpg");
+    background-size: 100% 100%, 100% 100%;
+    background-position: center top, center top;
+    background-repeat: no-repeat, no-repeat;
+    background-attachment: scroll, scroll;
+    box-shadow: inset -1px 0 0 rgba(223, 179, 116, 0.25);
+    height: 100%;
+    padding: 2rem 1.25rem;
+    border-bottom: none;
+    border-right: 2px solid rgba(168, 105, 44, 0.45);
+  }
+
+  .menu-gauche-inner {
+    position: sticky;
+    top: 72px;
+  }
+
+  .hero-intro-grid {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 980px) {
+  .savoir-faire-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

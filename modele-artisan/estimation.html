@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurateur &amp; Estimation — Atelier Valmont | Vosges</title>
+  <meta name="description" content="Configurez votre projet de menuiserie ou d'ébénisterie en 4 étapes avec Atelier Valmont dans les Vosges : créations, dimensions, finitions et récapitulatif.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="modele-artisan.css">
+</head>
+<body>
+  <header class="banniere-artisan">
+    <div class="bandeau-superieur">
+      <div class="wrap bandeau-inner">
+        <span>Démo site vitrine artisan — Atelier Valmont (Vosges)</span>
+        <a href="index.html" class="lien-retour-demo">← Retour à l'accueil</a>
+      </div>
+    </div>
+
+    <div class="banniere-principale">
+      <div class="wrap identite-artisan">
+        <a href="index.html" class="bloc-marque" aria-label="Atelier Valmont - Accueil">
+          <img src="image/logo-atelier-valmont.png" alt="Atelier Valmont — Ébénisterie familiale" class="logo-banniere">
+        </a>
+      </div>
+    </div>
+
+    <nav class="nav-artisan" aria-label="Navigation principale">
+      <div class="wrap nav-artisan-inner">
+        <a href="index.html#histoire">L'Atelier</a>
+        <a href="index.html#savoir-faire">Savoir-faire</a>
+        <a href="index.html#espace-bas">Chantiers &amp; créations</a>
+        <a href="estimation.html">Estimation</a>
+        <a href="#infos-atelier">Coordonnées</a>
+        <a href="#infos-atelier" class="nav-cta">Demander un devis</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="corps-avec-menu">
+    <aside class="menu-gauche-sombre" aria-label="Menu latéral et coordonnées de l'atelier">
+      <div class="menu-gauche-inner">
+        <div class="menu-gauche-entete">
+          <span class="menu-gauche-tag">Rubriques</span>
+          <p class="menu-gauche-titre">Atelier Valmont</p>
+        </div>
+
+        <ul class="menu-gauche-liste">
+          <li>
+            <a href="index.html" class="menu-gauche-btn">
+              <span class="menu-gauche-label">Accueil &amp; récit</span>
+              <span class="menu-gauche-desc">Histoire, savoir-faire &amp; chantiers</span>
+            </a>
+          </li>
+          <li>
+            <a href="estimation.html" class="menu-gauche-btn is-actif">
+              <span class="menu-gauche-label">Configurateur de projet</span>
+              <span class="menu-gauche-desc">4 étapes &amp; estimation repère</span>
+            </a>
+          </li>
+        </ul>
+
+        <div id="infos-atelier" class="bloc-infos-atelier" aria-label="Coordonnées et horaires de l'atelier">
+          <p class="bloc-infos-titre">L'atelier</p>
+
+          <div class="info-ligne">
+            <span class="info-intitule">Adresse</span>
+            <p class="info-valeur">14 route de la Scierie<br>88200 Remiremont</p>
+          </div>
+
+          <div class="info-ligne">
+            <span class="info-intitule">Téléphone</span>
+            <p class="info-valeur"><a href="tel:0329620000">03 29 62 •• ••</a></p>
+          </div>
+
+          <div class="info-ligne">
+            <span class="info-intitule">E-mail</span>
+            <p class="info-valeur"><a href="mailto:contact@atelier-valmont.fr">contact@atelier-valmont.fr</a></p>
+          </div>
+
+          <div class="info-ligne">
+            <span class="info-intitule">Horaires</span>
+            <p class="info-valeur">Lun – Ven : 8h00 – 18h00<br>Sam : sur rendez-vous</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="contenu-principal-droite">
+      <section class="espace-bas" aria-label="Configurateur de projet sur mesure">
+        <div class="wrap configurateur-wrap">
+          <span class="eyebrow">Préparation de projet · 4 étapes</span>
+          <h1>Configurer votre demande d'ouvrage</h1>
+
+          <div class="encadre-intro-realisations">
+            <p>
+              Renseignez vos préférences étape par étape pour obtenir un repère budgétaire indicatif et un récapitulatif clair à copier ou à conserver avant échange avec l'atelier.
+            </p>
+          </div>
+
+          <!-- Barre de progression & accès direct aux étapes -->
+          <div class="progression-etapes" aria-label="Progression du formulaire">
+            <div class="progression-haut">
+              <span id="texte-progression">Étape 1 sur 4 — Choix de créations</span>
+              <span id="pourcentage-progression">25 %</span>
+            </div>
+            <div class="progression-piste" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="barre-aria">
+              <div class="progression-barre" id="barre-progression"></div>
+            </div>
+            <div class="etapes-onglets">
+              <button type="button" class="etape-pill is-active" data-aller-etape="1">1. Créations</button>
+              <button type="button" class="etape-pill" data-aller-etape="2">2. Dimensions &amp; bois</button>
+              <button type="button" class="etape-pill" data-aller-etape="3">3. Finitions &amp; pose</button>
+              <button type="button" class="etape-pill" data-aller-etape="4">4. Infos &amp; récap</button>
+            </div>
+          </div>
+
+          <form id="form-configurateur" novalidate>
+            <!-- ÉTAPE 1 : CHOIX DE CRÉATIONS -->
+            <div class="etape-panneau is-visible" data-etape="1">
+              <h2>1. Choix de créations</h2>
+              <p>Sélectionnez la catégorie qui correspond le mieux à votre ouvrage.</p>
+
+              <div class="cartes-choix-grid cartes-choix-grid--3" id="cartes-categories">
+                <button type="button" class="carte-option is-selected" data-categorie="Tables, tables basses, consoles et guéridons" data-base="1800">
+                  <span class="carte-option-titre">Tables, consoles &amp; guéridons</span>
+                  <span class="carte-option-desc">Tables familiales, tables basses, consoles et guéridons en bois massif.</span>
+                </button>
+
+                <button type="button" class="carte-option" data-categorie="Bibliothèques, buffets et meubles TV" data-base="2500">
+                  <span class="carte-option-titre">Bibliothèques, buffets &amp; meubles TV</span>
+                  <span class="carte-option-desc">Rangements sur mesure, bibliothèques toute hauteur et buffets d'atelier.</span>
+                </button>
+
+                <button type="button" class="carte-option" data-categorie="Bureaux et espaces de travail" data-base="1950">
+                  <span class="carte-option-titre">Bureaux &amp; espaces de travail</span>
+                  <span class="carte-option-desc">Bureaux d'angle, plans de travail et rangements dédiés au télétravail ou pro.</span>
+                </button>
+
+                <button type="button" class="carte-option" data-categorie="Dressings et agencements" data-base="3400">
+                  <span class="carte-option-titre">Dressings &amp; agencements</span>
+                  <span class="carte-option-desc">Dressings ouverts ou fermés, placards, combles et agencements complets.</span>
+                </button>
+
+                <button type="button" class="carte-option" data-categorie="Meubles de salle de bain" data-base="1650">
+                  <span class="carte-option-titre">Meubles de salle de bain</span>
+                  <span class="carte-option-desc">Meubles vasques, colonnes et rangements adaptés aux pièces humides.</span>
+                </button>
+
+                <button type="button" class="carte-option" data-categorie="Escaliers et habillages" data-base="4600">
+                  <span class="carte-option-titre">Escaliers &amp; habillages</span>
+                  <span class="carte-option-desc">Escaliers droits, quart-tournants, limon central, marches et garde-corps.</span>
+                </button>
+
+                <button type="button" class="carte-option" data-categorie="Portes et menuiseries intérieures" data-base="1400">
+                  <span class="carte-option-titre">Portes &amp; menuiseries intérieures</span>
+                  <span class="carte-option-desc">Portes pleines ou vitrées, habillages d'huisseries et cloisons bois.</span>
+                </button>
+
+                <button type="button" class="carte-option" data-categorie="Restauration de mobilier" data-base="950">
+                  <span class="carte-option-titre">Restauration de mobilier</span>
+                  <span class="carte-option-desc">Remise en état, reprises d'assemblages et réfection de pièces anciennes.</span>
+                </button>
+
+                <button type="button" class="carte-option" data-categorie="Autres créations personnalisées" data-base="2100">
+                  <span class="carte-option-titre">Autres créations personnalisées</span>
+                  <span class="carte-option-desc">Bancs, claustras, habillages muraux ou pièces singulières sur plan.</span>
+                </button>
+              </div>
+
+              <div class="etape-actions">
+                <a href="index.html" class="btn-secondaire" style="text-decoration:none;display:inline-flex;align-items:center;">← Retour accueil</a>
+                <button type="button" class="btn-ouvrage" data-aller-etape="2">Étape suivante : Dimensions &amp; bois →</button>
+              </div>
+            </div>
+
+            <!-- ÉTAPE 2 : DIMENSIONS ET CONCEPTION -->
+            <div class="etape-panneau" data-etape="2">
+              <h2>2. Dimensions et conception</h2>
+              <p>Précisez les mesures approximatives, les matériaux souhaités et les aménagements.</p>
+
+              <div class="champ-groupe">
+                <span class="champ-label">Dimensions approximatives (en cm)</span>
+                <div class="grille-dimensions">
+                  <div>
+                    <label for="dim-largeur" class="champ-label" style="font-weight:600;font-size:0.84rem;">Largeur (cm)</label>
+                    <input type="number" id="dim-largeur" class="champ-input" placeholder="Ex. 220" min="10" max="1500">
+                  </div>
+                  <div>
+                    <label for="dim-profondeur" class="champ-label" style="font-weight:600;font-size:0.84rem;">Profondeur (cm)</label>
+                    <input type="number" id="dim-profondeur" class="champ-input" placeholder="Ex. 95" min="10" max="1000">
+                  </div>
+                  <div>
+                    <label for="dim-hauteur" class="champ-label" style="font-weight:600;font-size:0.84rem;">Hauteur (cm)</label>
+                    <input type="number" id="dim-hauteur" class="champ-input" placeholder="Ex. 76" min="10" max="600">
+                  </div>
+                  <div>
+                    <label for="quantite" class="champ-label" style="font-weight:600;font-size:0.84rem;">Quantité d'éléments</label>
+                    <input type="number" id="quantite" class="champ-input" value="1" min="1" max="50">
+                  </div>
+                </div>
+              </div>
+
+              <div class="champ-groupe grille-champs-2">
+                <div>
+                  <label for="configuration" class="champ-label">Configuration et implantation</label>
+                  <select id="configuration" class="champ-select">
+                    <option value="Autoportant / posé au sol">Autoportant / posé au sol</option>
+                    <option value="Adossé à un mur">Adossé à un mur</option>
+                    <option value="En angle / en L">En angle / en L</option>
+                    <option value="Sous pente / combles">Sous pente / combles</option>
+                    <option value="Encastré / toute hauteur">Encastré / toute hauteur</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="essence-bois" class="champ-label">Choix des essences de bois</label>
+                  <select id="essence-bois" class="champ-select" data-coeff="1">
+                    <option value="Chêne local des Vosges" data-coeff="1.15">Chêne local des Vosges (+15 % repère)</option>
+                    <option value="Hêtre massif" data-coeff="1">Hêtre massif (repère standard)</option>
+                    <option value="Frêne" data-coeff="1.08">Frêne (+8 % repère)</option>
+                    <option value="Noyer" data-coeff="1.3">Noyer (+30 % repère)</option>
+                    <option value="À définir avec l'artisan" data-coeff="1">À définir avec l'artisan</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="champ-groupe">
+                <span class="champ-label">Matières associées (plusieurs choix possibles)</span>
+                <div class="chips-liste" id="chips-matieres">
+                  <button type="button" class="chip-btn" data-valeur="Bois massif seul">Bois massif seul</button>
+                  <button type="button" class="chip-btn" data-valeur="Bois et métal">Bois et métal</button>
+                  <button type="button" class="chip-btn" data-valeur="Bois et verre">Bois et verre</button>
+                  <button type="button" class="chip-btn" data-valeur="Pierre">Pierre</button>
+                  <button type="button" class="chip-btn" data-valeur="Panneaux dérivés">Panneaux dérivés</button>
+                </div>
+              </div>
+
+              <div class="champ-groupe">
+                <span class="champ-label">Aménagements &amp; assemblages (plusieurs choix possibles)</span>
+                <div class="chips-liste" id="chips-amenagements">
+                  <button type="button" class="chip-btn" data-valeur="Tiroirs">Tiroirs</button>
+                  <button type="button" class="chip-btn" data-valeur="Portes">Portes</button>
+                  <button type="button" class="chip-btn" data-valeur="Étagères">Étagères</button>
+                  <button type="button" class="chip-btn" data-valeur="Éclairages intégrés">Éclairages intégrés</button>
+                  <button type="button" class="chip-btn" data-valeur="Assemblages traditionnels (tenons-mortaises, queues d'aronde)">Assemblages traditionnels</button>
+                </div>
+              </div>
+
+              <div class="etape-actions">
+                <button type="button" class="btn-secondaire" data-aller-etape="1">← Étape 1 : Créations</button>
+                <button type="button" class="btn-ouvrage" data-aller-etape="3">Étape suivante : Finitions &amp; pose →</button>
+              </div>
+            </div>
+
+            <!-- ÉTAPE 3 : FINITIONS ET PRESTATIONS -->
+            <div class="etape-panneau" data-etape="3">
+              <h2>3. Finitions et prestations</h2>
+              <p>Indiquez l'aspect final souhaité, les conditions de pose et vos échéances.</p>
+
+              <div class="champ-groupe">
+                <span class="champ-label">Type de finition (plusieurs choix possibles)</span>
+                <div class="chips-liste" id="chips-finitions">
+                  <button type="button" class="chip-btn is-selected" data-valeur="Huile">Huile</button>
+                  <button type="button" class="chip-btn" data-valeur="Vernis">Vernis</button>
+                  <button type="button" class="chip-btn" data-valeur="Cire">Cire</button>
+                  <button type="button" class="chip-btn" data-valeur="Lasure">Lasure</button>
+                  <button type="button" class="chip-btn" data-valeur="Laque">Laque</button>
+                  <button type="button" class="chip-btn" data-valeur="Patine">Patine</button>
+                </div>
+              </div>
+
+              <div class="champ-groupe grille-champs-2">
+                <div>
+                  <label for="teinte-finition" class="champ-label">Teintes et niveau de finition</label>
+                  <select id="teinte-finition" class="champ-select" data-coeff="1">
+                    <option value="Naturel clair / finition soignée" data-coeff="1">Naturel clair / finition soignée</option>
+                    <option value="Teinte chaude / miel / vieilli" data-coeff="1.08">Teinte chaude / miel / vieilli (+8 % repère)</option>
+                    <option value="Finition haut de gamme / patine poussée" data-coeff="1.18">Finition haut de gamme / patine poussée (+18 % repère)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="prestation-pose" class="champ-label">Livraison, installation et dépose</label>
+                  <select id="prestation-pose" class="champ-select" data-coeff="1.12">
+                    <option value="Livraison et installation complète" data-coeff="1.12">Livraison et installation complète (+12 % repère)</option>
+                    <option value="Dépose de l'existant + livraison + installation" data-coeff="1.2">Dépose + livraison + installation (+20 % repère)</option>
+                    <option value="Retrait à l'atelier uniquement" data-coeff="1">Retrait à l'atelier uniquement</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="champ-groupe grille-champs-2">
+                <div>
+                  <label for="conditions-acces" class="champ-label">Conditions d'accès</label>
+                  <select id="conditions-acces" class="champ-select">
+                    <option value="Accès facile / rez-de-chaussée">Accès facile / rez-de-chaussée</option>
+                    <option value="Étage sans ascenseur / escalier étroit">Étage sans ascenseur / escalier étroit</option>
+                    <option value="Combles / passage délicat / terrain en pente">Combles / passage délicat / terrain en pente</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="delais-souhaites" class="champ-label">Délais souhaités</label>
+                  <select id="delais-souhaites" class="champ-select">
+                    <option value="Pas d'urgence / planning souple">Pas d'urgence / planning souple</option>
+                    <option value="Sous 1 à 2 mois">Sous 1 à 2 mois</option>
+                    <option value="Sous 3 mois ou plus">Sous 3 mois ou plus</option>
+                    <option value="Contrainte de date précise">Contrainte de date précise</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="etape-actions">
+                <button type="button" class="btn-secondaire" data-aller-etape="2">← Étape 2 : Dimensions &amp; bois</button>
+                <button type="button" class="btn-ouvrage" data-aller-etape="4">Étape suivante : Infos &amp; récapitulatif →</button>
+              </div>
+            </div>
+
+            <!-- ÉTAPE 4 : INFORMATIONS CLIENT & RÉCAPITULATIF -->
+            <div class="etape-panneau" data-etape="4">
+              <h2>4. Informations client et récapitulatif</h2>
+              <p>Complétez vos coordonnées et votre contexte pour générer le récapitulatif complet de votre projet.</p>
+
+              <div class="champ-groupe grille-champs-2">
+                <div>
+                  <label for="client-nom" class="champ-label">Nom et prénom</label>
+                  <input type="text" id="client-nom" class="champ-input" placeholder="Ex. Camille Laurent">
+                </div>
+                <div>
+                  <label for="client-contact" class="champ-label">Téléphone ou e-mail</label>
+                  <input type="text" id="client-contact" class="champ-input" placeholder="Ex. 06 12 34 56 78 / nom@exemple.fr">
+                </div>
+              </div>
+
+              <div class="champ-groupe grille-champs-2">
+                <div>
+                  <label for="commune-chantier" class="champ-label">Commune du chantier</label>
+                  <input type="text" id="commune-chantier" class="champ-input" placeholder="Ex. Remiremont, Gérardmer, Épinal…">
+                </div>
+                <div>
+                  <label for="budget-envisage" class="champ-label">Budget envisagé</label>
+                  <input type="text" id="budget-envisage" class="champ-input" placeholder="Ex. Entre 2 500 € et 3 500 €">
+                </div>
+              </div>
+
+              <div class="champ-groupe">
+                <label for="description-projet" class="champ-label">Description libre du projet</label>
+                <textarea id="description-projet" class="champ-textarea" placeholder="Décrivez votre pièce, vos usages, vos envies ou vos contraintes particulières…"></textarea>
+              </div>
+
+              <div class="champ-groupe">
+                <label for="lien-inspiration" class="champ-label">Lien vers une inspiration (photo, Pinterest, croquis…)</label>
+                <input type="url" id="lien-inspiration" class="champ-input" placeholder="https://…">
+              </div>
+
+              <!-- Simulation tarifaire indicative -->
+              <div class="estimation-encart" aria-live="polite">
+                <p class="estimation-encart-titre">Simulation tarifaire indicative (coefficients simplifiés)</p>
+                <p class="estimation-montant" id="montant-fourchette">Entre 1 820 € et 2 390 €</p>
+                <p class="estimation-note">
+                  Calcul pédagogique basé sur la catégorie, la quantité, l'essence de bois, la finition et la pose. À remplacer par votre grille tarifaire d'atelier et à relier à un service d'envoi d'e-mails pour la transmission réelle.
+                </p>
+              </div>
+
+              <!-- Récapitulatif complet -->
+              <div class="recapitulatif-boite">
+                <h3 style="margin-top:0;">Récapitulatif complet du projet</h3>
+                <pre class="recapitulatif-pre" id="texte-recapitulatif"></pre>
+
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+                  <button type="button" class="btn-ouvrage" id="btn-copier-recap">Copier le récapitulatif</button>
+                  <span class="feedback-copie" id="feedback-copie" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="etape-actions">
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                  <button type="button" class="btn-secondaire" data-aller-etape="1">Modifier étape 1</button>
+                  <button type="button" class="btn-secondaire" data-aller-etape="2">Modifier étape 2</button>
+                  <button type="button" class="btn-secondaire" data-aller-etape="3">← Modifier étape 3</button>
+                </div>
+                <a href="index.html" class="btn-secondaire" style="text-decoration:none;display:inline-flex;align-items:center;">Retour à l'accueil</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Atelier Valmont — Page de démonstration artisanale</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let etapeCourante = 1;
+      const totalEtapes = 4;
+
+      const panneaux = document.querySelectorAll(".etape-panneau");
+      const pills = document.querySelectorAll(".etape-pill");
+      const btnsAller = document.querySelectorAll("[data-aller-etape]");
+      const texteProg = document.getElementById("texte-progression");
+      const pctProg = document.getElementById("pourcentage-progression");
+      const barreProg = document.getElementById("barre-progression");
+      const barreAria = document.getElementById("barre-aria");
+
+      const titresEtapes = {
+        1: "Étape 1 sur 4 — Choix de créations",
+        2: "Étape 2 sur 4 — Dimensions et conception",
+        3: "Étape 3 sur 4 — Finitions et prestations",
+        4: "Étape 4 sur 4 — Informations client et récapitulatif"
+      };
+
+      const cartesCat = document.querySelectorAll("#cartes-categories .carte-option");
+      let categorieChoisie = "Tables, tables basses, consoles et guéridons";
+      let baseTarif = 1800;
+
+      const dimLargeur = document.getElementById("dim-largeur");
+      const dimProfondeur = document.getElementById("dim-profondeur");
+      const dimHauteur = document.getElementById("dim-hauteur");
+      const quantiteEl = document.getElementById("quantite");
+      const configEl = document.getElementById("configuration");
+      const essenceEl = document.getElementById("essence-bois");
+
+      const teinteEl = document.getElementById("teinte-finition");
+      const poseEl = document.getElementById("prestation-pose");
+      const accesEl = document.getElementById("conditions-acces");
+      const delaisEl = document.getElementById("delais-souhaites");
+
+      const nomEl = document.getElementById("client-nom");
+      const contactEl = document.getElementById("client-contact");
+      const communeEl = document.getElementById("commune-chantier");
+      const budgetEl = document.getElementById("budget-envisage");
+      const descEl = document.getElementById("description-projet");
+      const inspiEl = document.getElementById("lien-inspiration");
+
+      const montantFourchette = document.getElementById("montant-fourchette");
+      const texteRecap = document.getElementById("texte-recapitulatif");
+      const btnCopier = document.getElementById("btn-copier-recap");
+      const feedbackCopie = document.getElementById("feedback-copie");
+
+      function getChipsSelectionnes(conteneurId) {
+        return Array.from(document.querySelectorAll(`#${conteneurId} .chip-btn.is-selected`))
+          .map((btn) => btn.dataset.valeur);
+      }
+
+      function mettreAJourCalculEtRecap() {
+        const qte = Math.max(1, Number(quantiteEl && quantiteEl.value ? quantiteEl.value : 1));
+        const coeffEssence = Number(essenceEl && essenceEl.selectedOptions[0] ? essenceEl.selectedOptions[0].dataset.coeff : 1);
+        const coeffTeinte = Number(teinteEl && teinteEl.selectedOptions[0] ? teinteEl.selectedOptions[0].dataset.coeff : 1);
+        const coeffPose = Number(poseEl && poseEl.selectedOptions[0] ? poseEl.selectedOptions[0].dataset.coeff : 1);
+
+        const matieres = getChipsSelectionnes("chips-matieres");
+        const amenagements = getChipsSelectionnes("chips-amenagements");
+        const finitions = getChipsSelectionnes("chips-finitions");
+
+        // Coefficients simplifiés à titre pédagogique
+        const supplMatieres = matieres.some((m) => m.includes("métal") || m.includes("verre") || m === "Pierre") ? 1.12 : 1;
+        const supplAmenagements = 1 + Math.min(amenagements.length, 4) * 0.05;
+
+        const estimationMoyenne = baseTarif * qte * coeffEssence * coeffTeinte * coeffPose * supplMatieres * supplAmenagements;
+        const min = Math.round(estimationMoyenne * 0.88).toLocaleString("fr-FR");
+        const max = Math.round(estimationMoyenne * 1.16).toLocaleString("fr-FR");
+
+        if (montantFourchette) {
+          montantFourchette.textContent = `Entre ${min} € et ${max} €`;
+        }
+
+        const l = dimLargeur && dimLargeur.value ? `${dimLargeur.value} cm` : "non précisée";
+        const p = dimProfondeur && dimProfondeur.value ? `${dimProfondeur.value} cm` : "non précisée";
+        const h = dimHauteur && dimHauteur.value ? `${dimHauteur.value} cm` : "non précisée";
+
+        const recapLines = [
+          "=== ATELIER VALMONT — RÉCAPITULATIF DE PROJET ===",
+          "",
+          "1. CRÉATION",
+          `• Catégorie : ${categorieChoisie}`,
+          "",
+          "2. DIMENSIONS & CONCEPTION",
+          `• Dimensions (L × P × H) : ${l} × ${p} × ${h}`,
+          `• Quantité d'éléments : ${qte}`,
+          `• Configuration / implantation : ${configEl ? configEl.value : ""}`,
+          `• Essence de bois : ${essenceEl ? essenceEl.value : ""}`,
+          `• Matières associées : ${matieres.length ? matieres.join(", ") : "Non précisé"}`,
+          `• Aménagements / assemblages : ${amenagements.length ? amenagements.join(", ") : "Non précisé"}`,
+          "",
+          "3. FINITIONS & PRESTATIONS",
+          `• Finitions : ${finitions.length ? finitions.join(", ") : "Non précisé"}`,
+          `• Teinte / niveau de finition : ${teinteEl ? teinteEl.value : ""}`,
+          `• Livraison / pose / dépose : ${poseEl ? poseEl.value : ""}`,
+          `• Conditions d'accès : ${accesEl ? accesEl.value : ""}`,
+          `• Délais souhaités : ${delaisEl ? delaisEl.value : ""}`,
+          "",
+          "4. INFORMATIONS CLIENT & REPÈRE",
+          `• Nom / prénom : ${nomEl && nomEl.value.trim() ? nomEl.value.trim() : "Non renseigné"}`,
+          `• Contact : ${contactEl && contactEl.value.trim() ? contactEl.value.trim() : "Non renseigné"}`,
+          `• Commune du chantier : ${communeEl && communeEl.value.trim() ? communeEl.value.trim() : "Non renseignée"}`,
+          `• Budget envisagé : ${budgetEl && budgetEl.value.trim() ? budgetEl.value.trim() : "Non renseigné"}`,
+          `• Lien d'inspiration : ${inspiEl && inspiEl.value.trim() ? inspiEl.value.trim() : "Aucun"}`,
+          `• Description : ${descEl && descEl.value.trim() ? descEl.value.trim() : "Aucune précision complémentaire"}`,
+          `• Estimation indicative (simulation) : Entre ${min} € et ${max} €`
+        ];
+
+        if (texteRecap) {
+          texteRecap.textContent = recapLines.join("\n");
+        }
+      }
+
+      function allerEtape(num) {
+        const cible = Math.min(totalEtapes, Math.max(1, Number(num)));
+        etapeCourante = cible;
+
+        panneaux.forEach((p) => {
+          p.classList.toggle("is-visible", Number(p.dataset.etape) === etapeCourante);
+        });
+
+        pills.forEach((pill) => {
+          pill.classList.toggle("is-active", Number(pill.dataset.allerEtape) === etapeCourante);
+        });
+
+        const pct = etapeCourante * 25;
+        if (texteProg) texteProg.textContent = titresEtapes[etapeCourante];
+        if (pctProg) pctProg.textContent = `${pct} %`;
+        if (barreProg) barreProg.style.width = `${pct}%`;
+        if (barreAria) barreAria.setAttribute("aria-valuenow", String(etapeCourante));
+
+        mettreAJourCalculEtRecap();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      btnsAller.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          allerEtape(btn.dataset.allerEtape);
+        });
+      });
+
+      cartesCat.forEach((carte) => {
+        carte.addEventListener("click", () => {
+          cartesCat.forEach((c) => c.classList.remove("is-selected"));
+          carte.classList.add("is-selected");
+          categorieChoisie = carte.dataset.categorie;
+          baseTarif = Number(carte.dataset.base || 1800);
+          mettreAJourCalculEtRecap();
+        });
+      });
+
+      document.querySelectorAll(".chips-liste .chip-btn").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chip.classList.toggle("is-selected");
+          mettreAJourCalculEtRecap();
+        });
+      });
+
+      [
+        dimLargeur, dimProfondeur, dimHauteur, quantiteEl,
+        configEl, essenceEl, teinteEl, poseEl, accesEl, delaisEl,
+        nomEl, contactEl, communeEl, budgetEl, descEl, inspiEl
+      ].forEach((champ) => {
+        if (champ) {
+          champ.addEventListener("input", mettreAJourCalculEtRecap);
+          champ.addEventListener("change", mettreAJourCalculEtRecap);
+        }
+      });
+
+      if (btnCopier && texteRecap) {
+        btnCopier.addEventListener("click", () => {
+          const contenu = texteRecap.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(contenu).then(() => {
+              if (feedbackCopie) feedbackCopie.textContent = "Récapitulatif copié dans le presse-papiers.";
+            }).catch(() => {
+              if (feedbackCopie) feedbackCopie.textContent = "Sélectionnez le texte ci-dessus pour le copier.";
+            });
+          } else if (feedbackCopie) {
+            feedbackCopie.textContent = "Sélectionnez le texte ci-dessus pour le copier.";
+          }
+        });
+      }
+
+      mettreAJourCalculEtRecap();
+    })();
+  </script>
+</body>
+</html>
