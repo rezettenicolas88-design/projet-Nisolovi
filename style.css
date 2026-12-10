@@ -177,7 +177,8 @@ img {
 }
 
 .lien-details,
-.bouton-contact {
+.bouton-contact,
+.bouton-en-savoir-plus {
   display: inline-block;
   background-color: var(--vert);
   color: #050505;
@@ -191,7 +192,8 @@ img {
 }
 
 .lien-details:hover,
-.bouton-contact:hover {
+.bouton-contact:hover,
+.bouton-en-savoir-plus:hover {
   background-color: var(--vert-vif);
   transform: translateY(-1px);
 }
@@ -217,6 +219,15 @@ img {
   border-top: 3px solid var(--vert);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.carte-projet img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 .carte-service h3,
@@ -232,7 +243,8 @@ img {
   font-size: 0.95rem;
 }
 
-.carte-service .lien-details {
+.carte-service .lien-details,
+.carte-service .bouton-en-savoir-plus {
   margin-top: auto;
   align-self: flex-start;
 }
@@ -370,15 +382,17 @@ img {
   color: var(--texte-clair);
 }
 
-/* ---------- Modèles (page evenementiel.html) ---------- */
-.grille-modeles {
+/* ---------- Modèles (page evenementiel.html & sites-vitrines.html) ---------- */
+.grille-modeles,
+.grille-modeles-vitrines {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 18px;
   margin-top: 20px;
 }
 
-.carte-modele {
+.carte-modele,
+.carte-modele-vitrine {
   background-color: var(--fond-sous-carte);
   padding: 20px;
   border-radius: 8px;
@@ -387,22 +401,37 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+  min-width: 0;
   transition: transform 0.2s, border-color 0.2s;
 }
 
-.carte-modele:hover {
+.carte-modele:hover,
+.carte-modele-vitrine:hover {
   transform: translateY(-3px);
 }
 
-.carte-modele h3 {
-  margin: 10px 0 8px 0;
+.carte-modele h3,
+.carte-modele-vitrine h3 {
+  margin: 4px 0 6px 0;
   color: #ffffff;
 }
 
-.carte-modele p {
-  margin: 0 0 16px 0;
+.carte-modele p,
+.carte-modele-vitrine p {
+  margin: 0 0 12px 0;
   font-size: 0.92rem;
   color: var(--texte-clair);
+}
+
+.vignette-modele {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 6px;
+  margin-top: 0;
 }
 
 .tag-modele {
@@ -536,7 +565,8 @@ footer {
   .grille-tarifs,
   .points-a-propos,
   .liste-projets,
-  .grille-modeles {
+  .grille-modeles,
+  .grille-modeles-vitrines {
     grid-template-columns: 1fr;
     gap: 14px;
   }
@@ -545,7 +575,8 @@ footer {
   .carte-tarif,
   .carte-projet,
   .point-cle,
-  .carte-modele {
+  .carte-modele,
+  .carte-modele-vitrine {
     width: 100%;
     min-width: 0;
     padding: 16px;
@@ -561,7 +592,8 @@ footer {
   }
 
   .lien-details,
-  .bouton-contact {
+  .bouton-contact,
+  .bouton-en-savoir-plus {
     width: 100%;
     text-align: center;
   }
