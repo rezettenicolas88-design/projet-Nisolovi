@@ -1,24 +1,24 @@
 /* ==========================================================
    Atelier Valmont — Feuille de style (modele-artisan.css)
-   Identité ébénisterie & menuiserie dans les Vosges
+   Alignée sur la structure HTML réelle d'Atelier Valmont
    ========================================================== */
 
 :root {
   --fond-nuit: #12100e;
-  --fond-surface: #1b1714;
-  --fond-carte: #231e1a;
-  --fond-doux: #2c2520;
+  --fond-surface: #1a1613;
+  --fond-carte: #221d19;
+  --fond-doux: #2b241f;
   --papier: #e8decb;
-  --encre-sombre: #191613;
-  --texte-clair: #f2ece1;
+  --encre-sombre: #171411;
+  --texte-clair: #f3ede2;
   --texte-doux: #c8beae;
   --sapin: #1f3a2e;
-  --sapin-vif: #2f5946;
+  --sapin-vif: #2e5744;
   --bois: #b0742c;
-  --bois-clair: #d49a4e;
+  --bois-clair: #d69c50;
   --bordure: rgba(232, 222, 203, 0.14);
   --bordure-doree: rgba(176, 116, 44, 0.45);
-  --ombre: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --ombre: 0 10px 28px rgba(0, 0, 0, 0.42);
   --rayon: 10px;
 }
 
@@ -46,11 +46,10 @@ body {
 
 h1,
 h2,
-h3,
-.titre-atelier {
+h3 {
   font-family: "Cormorant Garamond", Georgia, serif;
-  letter-spacing: 0.02em;
   line-height: 1.2;
+  color: #ffffff;
 }
 
 img {
@@ -59,251 +58,259 @@ img {
   display: block;
 }
 
+a {
+  color: var(--bois-clair);
+}
+
 :focus-visible {
   outline: 2px solid var(--bois-clair);
   outline-offset: 2px;
 }
 
-/* ---------- Bandeau démo supérieur ---------- */
-.barre-demo,
-.bandeau-demo {
-  background-color: var(--sapin);
-  color: var(--texte-clair);
-  padding: 8px 16px;
-  font-family: Arial, sans-serif;
-  font-size: 0.82rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-}
-
-.barre-demo a,
-.bandeau-demo a {
-  color: #f3dfc1;
-  text-decoration: none;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.barre-demo a:hover,
-.bandeau-demo a:hover {
-  text-decoration: underline;
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
 /* ---------- En-tête & navigation ---------- */
-header.en-tete-atelier,
-.en-tete-atelier {
-  background: linear-gradient(180deg, rgba(18, 16, 14, 0.92) 0%, rgba(27, 23, 20, 0.98) 100%);
+.banniere-artisan {
+  background-color: var(--fond-surface);
   border-bottom: 2px solid var(--bordure-doree);
+}
+
+.bandeau-superieur {
+  background-color: var(--sapin);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 0.82rem;
+}
+
+.bandeau-inner {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.lien-retour-demo {
+  color: #f4e3c6;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lien-retour-demo:hover {
+  text-decoration: underline;
+}
+
+.banniere-principale {
+  padding: 18px 0;
+  background: radial-gradient(circle at top, rgba(176, 116, 44, 0.14), transparent 70%);
+}
+
+.identite-artisan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bloc-marque {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.logo-banniere {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.nav-artisan {
+  background-color: var(--fond-carte);
+  border-top: 1px solid var(--bordure);
   position: sticky;
   top: 0;
   z-index: 40;
 }
 
-.en-tete-interieur {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 12px 20px;
+.nav-artisan-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.marque-atelier {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: var(--texte-clair);
-  min-width: 0;
-}
-
-.logo-atelier {
-  height: 46px;
-  width: auto;
-  border-radius: 6px;
-  flex-shrink: 0;
-}
-
-.titre-atelier {
-  margin: 0;
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.sous-titre-atelier {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--bois-clair);
-}
-
-.nav-atelier {
-  display: flex;
-  align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 8px 14px;
+  gap: 8px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
 }
 
-.nav-atelier a {
+.nav-artisan-inner a {
   color: var(--texte-clair);
   text-decoration: none;
-  font-family: Arial, sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  padding: 6px 10px;
+  padding: 7px 12px;
   border-radius: 6px;
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.nav-atelier a:hover {
+.nav-artisan-inner a:hover {
   background-color: rgba(255, 255, 255, 0.08);
   color: var(--bois-clair);
 }
 
-.nav-atelier .btn-devis,
-.btn-devis {
+.nav-artisan-inner a.nav-cta {
   background-color: var(--bois);
   color: #ffffff;
   font-weight: 700;
-  padding: 8px 14px;
-  border-radius: 6px;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.2s ease;
 }
 
-.nav-atelier .btn-devis:hover,
-.btn-devis:hover {
+.nav-artisan-inner a.nav-cta:hover {
   background-color: var(--bois-clair);
   color: var(--encre-sombre);
 }
 
-/* ---------- Mise en page principale ---------- */
-.conteneur-page {
-  max-width: 1200px;
+/* ---------- Corps principal + menu latéral ---------- */
+.corps-avec-menu {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 24px 20px 48px;
 }
 
-.layout-atelier {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-
-/* Colonne latérale des rubriques */
-.colonne-rubriques {
+.menu-gauche-sombre {
+  width: 270px;
+  flex-shrink: 0;
   background-color: var(--fond-carte);
   border: 1px solid var(--bordure);
   border-top: 3px solid var(--bois);
   border-radius: var(--rayon);
   padding: 18px;
+  box-shadow: var(--ombre);
   position: sticky;
-  top: 84px;
+  top: 68px;
 }
 
-.label-rubriques {
-  margin: 0 0 6px;
-  font-family: Arial, sans-serif;
+.menu-gauche-tag {
+  display: block;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--bois-clair);
+  margin-bottom: 4px;
 }
 
-.colonne-rubriques h2 {
+.menu-gauche-titre {
   margin: 0 0 14px;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.5rem;
+  font-weight: 700;
   color: #ffffff;
 }
 
-.liste-rubriques {
+.menu-gauche-liste {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.carte-rubrique {
+.menu-gauche-btn {
   display: block;
   text-decoration: none;
   background-color: var(--fond-doux);
   border: 1px solid var(--bordure);
   border-left: 3px solid var(--bois);
   border-radius: 8px;
-  padding: 12px 14px;
-  color: var(--texte-clair);
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  padding: 11px 13px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.carte-rubrique:hover {
-  transform: translateX(3px);
+.menu-gauche-btn:hover,
+.menu-gauche-btn.is-actif {
   border-color: var(--bois-clair);
-  background-color: #352c26;
+  background-color: rgba(176, 116, 44, 0.14);
 }
 
-.carte-rubrique strong {
+.menu-gauche-label {
   display: block;
-  font-family: Arial, sans-serif;
-  font-size: 0.92rem;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--bois-clair);
+}
+
+.menu-gauche-desc {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--texte-doux);
+  margin-top: 2px;
+}
+
+.bloc-infos-atelier {
+  border-top: 1px solid var(--bordure);
+  padding-top: 16px;
+}
+
+.bloc-infos-titre {
+  margin: 0 0 12px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.info-ligne {
+  margin-bottom: 12px;
+}
+
+.info-intitule {
+  display: block;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--bois-clair);
   margin-bottom: 2px;
 }
 
-.carte-rubrique span {
-  display: block;
-  font-size: 0.84rem;
-  color: var(--texte-doux);
+.info-valeur {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--texte-clair);
+}
+
+.info-valeur a {
+  color: var(--texte-clair);
+  text-decoration: none;
+}
+
+.info-valeur a:hover {
+  color: var(--bois-clair);
+  text-decoration: underline;
+}
+
+.contenu-principal-droite {
+  flex: 1;
+  min-width: 0;
 }
 
 /* ---------- Sections & Hero ---------- */
-.hero-atelier {
-  background-color: var(--fond-carte);
-  border: 1px solid var(--bordure);
-  border-radius: var(--rayon);
-  overflow: hidden;
-  box-shadow: var(--ombre);
-  margin-bottom: 28px;
-}
-
-.hero-grille {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 20px;
-  align-items: center;
-  padding: 24px;
-}
-
-.hero-atelier h1 {
-  margin: 0 0 12px;
-  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-  color: #ffffff;
-}
-
-.hero-atelier p {
-  margin: 0 0 16px;
-  color: var(--texte-doux);
-}
-
-.hero-visuel img {
-  width: 100%;
-  border-radius: 8px;
-  border: 1px solid var(--bordure-doree);
-  object-fit: cover;
-  max-height: 300px;
-}
-
-section.bloc-atelier {
+section {
   background-color: var(--fond-carte);
   border: 1px solid var(--bordure);
   border-radius: var(--rayon);
@@ -312,158 +319,232 @@ section.bloc-atelier {
   box-shadow: var(--ombre);
 }
 
-section.bloc-atelier > h2 {
+section .wrap {
+  padding: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bois-clair);
+  margin-bottom: 8px;
+}
+
+.hero-intro-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
   margin: 0 0 12px;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  color: #ffffff;
-  border-left: 4px solid var(--bois);
-  padding-left: 12px;
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
 }
 
-.intro-bloc {
+.hero-chapo {
   color: var(--texte-doux);
-  margin: 0 0 18px;
-  max-width: 70ch;
+  margin: 0 0 16px;
 }
 
-/* ---------- Savoir-faire & Réalisations ---------- */
-.grille-savoir-faire,
-.grille-realisations {
+.hero-valeurs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 10px;
 }
 
-.carte-metier,
-.carte-realisation {
+.valeur-item {
   background-color: var(--fond-doux);
   border: 1px solid var(--bordure);
-  border-top: 3px solid var(--sapin-vif);
+  border-top: 2px solid var(--sapin-vif);
   border-radius: 8px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  padding: 10px 12px;
 }
 
-.carte-metier h3,
-.carte-realisation h3 {
+.valeur-item strong {
+  display: block;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 0.92rem;
+  color: var(--bois-clair);
+}
+
+.valeur-item span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--texte-doux);
+  margin-top: 2px;
+}
+
+.hero-visuel {
   margin: 0;
+}
+
+.hero-photo {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--bordure-doree);
+}
+
+.hero-legende {
+  font-size: 0.84rem;
+  color: var(--texte-doux);
+  margin-top: 8px;
+}
+
+/* ---------- Récit / chronique ---------- */
+.chronique-ouvrage {
+  border-top: 1px solid var(--bordure);
+  padding-top: 20px;
+}
+
+.ouvrage-chapitre {
+  margin-bottom: 22px;
+}
+
+.ouvrage-chapitre h2 {
+  margin: 0 0 10px;
+  font-size: 1.55rem;
+  border-left: 3px solid var(--bois);
+  padding-left: 10px;
+}
+
+.ouvrage-chapitre h3 {
+  margin: 16px 0 6px;
   font-size: 1.25rem;
   color: var(--bois-clair);
 }
 
-.carte-metier p,
-.carte-realisation p {
+.ouvrage-chapitre p {
+  margin: 0 0 12px;
+  color: var(--texte-clair);
+}
+
+.liste-engagements {
+  margin: 12px 0;
+  padding-left: 20px;
+  color: var(--texte-clair);
+}
+
+.liste-engagements li {
+  margin-bottom: 8px;
+}
+
+.ouvrage-colophon {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background-color: var(--fond-doux);
+  border-left: 3px solid var(--sapin-vif);
+  border-radius: 6px;
+}
+
+.colophon-titre {
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.colophon-devise {
+  margin: 0;
+  font-style: italic;
+  color: var(--texte-doux);
+}
+
+.btn-ouvrage {
+  background-color: var(--bois);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-ouvrage:hover {
+  background-color: var(--bois-clair);
+  color: var(--encre-sombre);
+}
+
+/* ---------- Savoir-faire & Réalisations ---------- */
+.savoir-faire h2,
+.espace-bas h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  border-left: 3px solid var(--bois);
+  padding-left: 10px;
+}
+
+.savoir-faire-grid,
+.realisations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.carte-metier,
+.chantier {
+  background-color: var(--fond-doux);
+  border: 1px solid var(--bordure);
+  border-top: 3px solid var(--sapin-vif);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.carte-metier-visuel,
+.chantier-visuel {
+  margin: 0;
+}
+
+.carte-metier-photo,
+.chantier-photo {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.carte-metier-corps,
+.chantier-corps {
+  padding: 14px 16px;
+}
+
+.carte-metier-corps h3,
+.chantier-corps h3 {
+  margin: 4px 0 8px;
+  font-size: 1.3rem;
+}
+
+.carte-metier-corps p,
+.chantier-corps p {
   margin: 0;
   font-size: 0.92rem;
   color: var(--texte-doux);
 }
 
-.filtres-realisations {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.bouton-filtre {
-  background-color: var(--fond-doux);
-  color: var(--texte-clair);
-  border: 1px solid var(--bordure);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-family: Arial, sans-serif;
-  font-size: 0.84rem;
-  cursor: pointer;
-}
-
-.bouton-filtre.actif,
-.bouton-filtre:hover {
-  background-color: var(--bois);
-  color: #ffffff;
-  border-color: var(--bois);
-}
-
-/* ---------- Simulateur d'estimation & Contact ---------- */
-.formulaire-estimation {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.champ-formulaire {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.champ-formulaire label {
-  font-family: Arial, sans-serif;
-  font-size: 0.86rem;
-  color: var(--texte-doux);
-}
-
-.champ-formulaire input,
-.champ-formulaire select,
-.champ-formulaire textarea {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--bordure);
-  background-color: var(--fond-surface);
-  color: var(--texte-clair);
-  font-family: Arial, sans-serif;
-  font-size: 0.95rem;
-}
-
-.champ-pleine-largeur {
-  grid-column: 1 / -1;
-}
-
-.btn-valider {
-  background-color: var(--sapin-vif);
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 11px 18px;
-  font-family: Arial, sans-serif;
-  font-size: 0.92rem;
+.badge {
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 0.72rem;
   font-weight: 700;
-  cursor: pointer;
-  align-self: flex-start;
-}
-
-.btn-valider:hover {
-  background-color: #3a6e57;
-}
-
-.infos-atelier {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  margin-top: 12px;
-}
-
-.info-bloc {
-  background-color: var(--fond-doux);
-  border: 1px solid var(--bordure);
-  border-radius: 8px;
-  padding: 14px;
-}
-
-.info-bloc strong {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--bois-clair);
-  margin-bottom: 4px;
+  background-color: rgba(176, 116, 44, 0.16);
+  border: 1px solid var(--bordure-doree);
+  border-radius: 999px;
+  padding: 2px 9px;
 }
 
 /* ---------- Pied de page ---------- */
-footer.pied-atelier {
+.site-footer {
   background-color: var(--fond-surface);
   border-top: 1px solid var(--bordure);
   padding: 20px;
@@ -472,97 +553,97 @@ footer.pied-atelier {
   color: var(--texte-doux);
 }
 
-/* ---------- Tablette (<= 960px) ---------- */
-@media (max-width: 960px) {
-  .layout-atelier {
-    grid-template-columns: 1fr;
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- Tablette & Mobile (<= 900px) ---------- */
+@media (max-width: 900px) {
+  .corps-avec-menu {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 14px 36px;
   }
 
-  .colonne-rubriques {
+  .menu-gauche-sombre {
     position: static;
+    width: 100%;
+    padding: 14px;
   }
 
-  .liste-rubriques {
+  .menu-gauche-liste {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
   }
 
-  .hero-grille {
+  .hero-intro-grid {
     grid-template-columns: 1fr;
-  }
-
-  .grille-savoir-faire,
-  .grille-realisations {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* ---------- Mobile (<= 720px) ---------- */
-@media (max-width: 720px) {
-  .barre-demo,
-  .bandeau-demo {
-    padding: 7px 12px;
+/* ---------- Mobile (<= 768px) ---------- */
+@media (max-width: 768px) {
+  .wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .bandeau-inner {
+    flex-wrap: wrap;
     font-size: 0.76rem;
+    gap: 4px 10px;
   }
 
-  .en-tete-interieur {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 10px 12px;
-    gap: 10px;
+  .banniere-principale {
+    padding: 12px 0;
   }
 
-  .logo-atelier {
-    height: 38px;
+  .logo-banniere {
+    max-width: 100%;
   }
 
-  .titre-atelier {
-    font-size: 1.25rem;
+  /* Navigation horizontale propre qui ne revient plus à la ligne en vrac */
+  .nav-artisan {
+    position: static;
   }
 
-  .nav-atelier {
-    display: flex;
+  .nav-artisan-inner {
+    justify-content: flex-start;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    gap: 6px;
-    padding-bottom: 4px;
+    gap: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
-  .nav-atelier a,
-  .nav-atelier .btn-devis {
+  .nav-artisan-inner a {
     flex: 0 0 auto;
     font-size: 0.82rem;
-    padding: 7px 10px;
+    padding: 7px 11px;
   }
 
-  .conteneur-page {
-    padding: 14px 12px 32px;
-  }
-
-  .colonne-rubriques,
-  section.bloc-atelier,
-  .hero-grille {
-    padding: 16px 14px;
-  }
-
-  .liste-rubriques,
-  .grille-savoir-faire,
-  .grille-realisations,
-  .formulaire-estimation {
+  .menu-gauche-liste,
+  .hero-valeurs,
+  .savoir-faire-grid,
+  .realisations-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
   }
 
-  .carte-rubrique {
-    padding: 10px 12px;
+  section {
+    padding: 16px 14px;
+    margin-bottom: 16px;
   }
 
-  .carte-rubrique:hover {
-    transform: none;
+  .carte-metier-photo,
+  .chantier-photo {
+    height: 170px;
   }
 
-  .btn-valider {
+  .btn-ouvrage {
     width: 100%;
     text-align: center;
   }
